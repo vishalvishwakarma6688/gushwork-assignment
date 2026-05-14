@@ -1,0 +1,958 @@
+/* ============================================
+   Responsive Breakpoint Adjustments
+   ============================================ */
+
+/* Tablet - 800px */
+@media (min-width: 800px) {
+  :root {
+    /* Container Padding - Tablet */
+    --container-padding-top: 80px;
+    --container-padding-right: 48px;
+    --container-padding-bottom: 80px;
+    --container-padding-left: 48px;
+    
+    /* Typography - Tablet */
+    --font-size-h1: 40px;
+    --font-size-h2: 28px;
+    --font-size-h3: 22px;
+    
+    /* Spacing - Tablet */
+    --section-spacing: 64px;
+    --element-gap: 20px;
+    --carousel-gap: 20px;
+  }
+}
+
+/* Laptop - 1080px */
+@media (min-width: 1080px) {
+  :root {
+    /* Container Padding - Laptop */
+    --container-padding-top: 80px;
+    --container-padding-right: 60px;
+    --container-padding-bottom: 80px;
+    --container-padding-left: 60px;
+    
+    /* Typography - Laptop */
+    --font-size-h1: 48px;
+    --font-size-h2: 32px;
+    --font-size-h3: 24px;
+    
+    /* Spacing - Laptop */
+    --section-spacing: 80px;
+    --element-gap: 24px;
+    --carousel-gap: 24px;
+  }
+}
+
+/* Desktop - 1200px */
+@media (min-width: 1200px) {
+  :root {
+    /* Container Max Width and Padding - Desktop */
+    --container-max-width: 1240px;
+    --container-padding-top: 80px;
+    --container-padding-right: 80px;
+    --container-padding-bottom: 80px;
+    --container-padding-left: 80px;
+  }
+}
+
+/* Large Desktop - 1440px */
+@media (min-width: 1440px) {
+  :root {
+    /* Container Padding - Large Desktop */
+    --container-padding-top: 100px;
+    --container-padding-right: 35px;
+    --container-padding-bottom: 100px;
+    --container-padding-left: 100px;
+  }
+}
+
+/* Extra Large Desktop - 1600px and above */
+/* Container settings remain the same as 1440px */
+/* Max width: 1240px, Padding: 100px all sides */
+/* No additional changes needed - inherits from 1440px breakpoint */
+
+/* ============================================
+   Responsive Container System
+   ============================================ */
+
+/* Container class - adapts to all breakpoints */
+.container {
+  width: 100%;
+  max-width: var(--container-max-width);
+  margin-left: auto;
+  margin-right: auto;
+  padding-top: var(--container-padding-top);
+  padding-right: var(--container-padding-right);
+  padding-bottom: var(--container-padding-bottom);
+  padding-left: var(--container-padding-left);
+}
+
+/* ============================================
+   Component Responsive Adjustments
+   ============================================ */
+
+/* Header responsive adjustments */
+@media (min-width: 800px) {
+  .header__container,
+  .sticky-header__container {
+    padding: var(--header-padding-vertical) var(--header-padding-horizontal);
+  }
+  
+  .header__logo img {
+    height: 48px;
+  }
+  
+  .sticky-header__logo img {
+    height: 40px;
+  }
+}
+
+/* Mobile header adjustments */
+@media (max-width: 799px) {
+  .header__nav {
+    margin: 0 var(--spacing-md);
+  }
+  
+  .nav__list {
+    gap: var(--spacing-lg);
+  }
+  
+  .nav__list a {
+    font-size: var(--font-size-sm);
+  }
+  
+  .header__cta,
+  .sticky-header__cta {
+    padding: 10px 16px;
+    font-size: var(--font-size-sm);
+  }
+  
+  .header__breadcrumb {
+    font-size: 12px;
+  }
+}
+
+/* Very small mobile adjustments */
+@media (max-width: 480px) {
+  .header__container,
+  .sticky-header__container {
+    padding: var(--spacing-sm) var(--spacing-md);
+  }
+  
+  .header__logo img {
+    height: 32px;
+  }
+  
+  .sticky-header__logo img {
+    height: 30px;
+  }
+  
+  .header__nav {
+    margin: 0 var(--spacing-sm);
+  }
+  
+  .nav__list {
+    gap: var(--spacing-md);
+  }
+  
+  .nav__list a {
+    font-size: 13px;
+  }
+  
+  .header__cta,
+  .sticky-header__cta {
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+}
+
+/* Product display grid - switches to two-column layout on larger screens */
+@media (min-width: 1080px) {
+  .product-display__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-4xl);
+    align-items: start;
+  }
+}
+
+/* Carousel responsive sizing */
+@media (max-width: 799px) {
+  .carousel__thumbnails {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    justify-content: flex-start;
+    padding-bottom: var(--spacing-sm);
+  }
+  
+  .carousel__thumbnail {
+    width: 60px;
+    height: 60px;
+    flex-shrink: 0;
+  }
+  
+  .carousel__arrow {
+    width: 40px;
+    height: 40px;
+  }
+  
+  .carousel__arrow img {
+    width: 20px;
+    height: 20px;
+  }
+  
+  .carousel__image-container {
+    min-height: 300px;
+  }
+  
+  .carousel__image {
+    max-height: 350px;
+  }
+  
+  /* Hide zoom preview on mobile */
+  .zoom-container__preview {
+    display: none;
+  }
+  
+  .product-display__grid {
+    padding-left: var(--container-padding-left);
+    padding-right: var(--container-padding-right);
+  }
+}
+
+@media (min-width: 800px) {
+  .carousel__thumbnail {
+    width: 90px;
+    height: 90px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .carousel__thumbnail {
+    width: 100px;
+    height: 100px;
+  }
+}
+
+/* Product section responsive layout */
+@media (max-width: 1079px) {
+  .product-display__grid {
+    display: flex;
+    flex-direction: column;
+    gap: var(--section-spacing);
+  }
+}
+
+/* Trust section logo sizing */
+@media (min-width: 800px) {
+  .trust-section__track img {
+    height: 100px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .trust-section__track img {
+    height: 120px;
+  }
+}
+
+/* Technical Specifications responsive adjustments */
+@media (max-width: 799px) {
+  .technical-specs__table-wrapper {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  
+  .specs-table {
+    min-width: 600px;
+  }
+  
+  .specs-table thead th,
+  .specs-table tbody td {
+    padding: var(--spacing-sm) var(--spacing-md);
+    font-size: var(--font-size-sm);
+  }
+  
+  .technical-specs__title {
+    font-size: var(--font-size-xl);
+  }
+  
+  .technical-specs__subtitle {
+    font-size: var(--font-size-sm);
+  }
+  
+  .btn--download {
+    padding: 12px 20px;
+    font-size: var(--font-size-sm);
+  }
+}
+
+@media (min-width: 800px) {
+  .technical-specs__title {
+    font-size: var(--font-size-3xl);
+  }
+}
+
+@media (min-width: 1200px) {
+  .technical-specs__title {
+    font-size: var(--font-size-3xl);
+  }
+  
+  .specs-table thead th,
+  .specs-table tbody td {
+    padding: var(--spacing-lg) var(--spacing-xl);
+  }
+}
+
+/* Features Section responsive adjustments */
+@media (min-width: 800px) {
+  .features-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-xl);
+  }
+  
+  .features-section__title {
+    font-size: var(--font-size-3xl);
+  }
+}
+
+@media (min-width: 1080px) {
+  .features-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--spacing-xl);
+  }
+}
+
+@media (max-width: 799px) {
+  .features-section__title {
+    font-size: var(--font-size-xl);
+  }
+  
+  .feature-card {
+    padding: var(--spacing-lg);
+  }
+  
+  .feature-card__icon {
+    width: 40px;
+    height: 40px;
+  }
+  
+  .feature-card__icon svg {
+    width: 24px;
+    height: 24px;
+  }
+  
+  .feature-card__title {
+    font-size: var(--font-size-md);
+  }
+  
+  .feature-card__description {
+    font-size: var(--font-size-sm);
+  }
+}
+
+/* FAQ Section responsive adjustments */
+@media (max-width: 799px) {
+  .faq-section__title {
+    font-size: var(--font-size-xl);
+  }
+  
+  .faq-question {
+    padding: var(--spacing-md) var(--spacing-lg);
+    font-size: var(--font-size-sm);
+  }
+  
+  .faq-answer p {
+    font-size: var(--font-size-sm);
+  }
+  
+  .faq-item--active .faq-answer {
+    padding: 0 var(--spacing-lg) var(--spacing-md);
+  }
+  
+  .email-catalogue {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+    padding: var(--spacing-lg);
+  }
+  
+  .email-catalogue__form {
+    flex-direction: column;
+  }
+  
+  .email-catalogue__input {
+    min-width: 100%;
+    width: 100%;
+  }
+  
+  .email-catalogue__form .btn {
+    width: 100%;
+  }
+}
+
+@media (min-width: 800px) {
+  .faq-section__title {
+    font-size: var(--font-size-3xl);
+  }
+}
+
+/* Applications Section responsive adjustments */
+@media (max-width: 799px) {
+  .applications-section__header {
+    flex-direction: column;
+  }
+  
+  .applications-section__title {
+    font-size: var(--font-size-xl);
+  }
+  
+  .applications-section__subtitle {
+    font-size: var(--font-size-sm);
+  }
+  
+  .applications-section__controls {
+    align-self: flex-end;
+  }
+  
+  .carousel-control {
+    width: 40px;
+    height: 40px;
+  }
+  
+  .application-card {
+    flex: 0 0 calc(100% - var(--spacing-lg));
+    min-width: 280px;
+  }
+  
+  .application-card__image {
+    height: 320px;
+  }
+  
+  .application-card__overlay {
+    padding: var(--spacing-lg);
+  }
+  
+  .application-card__overlay .application-card__title {
+    font-size: var(--font-size-lg);
+  }
+  
+  .application-card__overlay .application-card__description {
+    font-size: 13px;
+  }
+}
+
+@media (min-width: 800px) {
+  .applications-section__title {
+    font-size: var(--font-size-3xl);
+  }
+  
+  .application-card {
+    flex: 0 0 calc(50% - var(--spacing-lg));
+  }
+  
+  .application-card__image {
+    height: 360px;
+  }
+}
+
+@media (min-width: 1080px) {
+  .application-card {
+    flex: 0 0 calc(33.333% - var(--spacing-lg));
+  }
+  
+  .application-card__image {
+    height: 400px;
+  }
+}
+
+
+/* Manufacturing Process responsive adjustments */
+@media (max-width: 799px) {
+  .manufacturing-process__title {
+    font-size: var(--font-size-xl);
+  }
+  
+  .manufacturing-process__subtitle {
+    font-size: var(--font-size-sm);
+  }
+  
+  .process-tabs {
+    justify-content: flex-start;
+  }
+  
+  .process-tab {
+    padding: 8px 16px;
+    font-size: 13px;
+  }
+  
+  .process-content {
+    padding: var(--spacing-lg);
+  }
+  
+  .process-panel--active {
+    gap: var(--spacing-lg);
+  }
+  
+  .process-panel__title {
+    font-size: var(--font-size-lg);
+  }
+  
+  .process-panel__description {
+    font-size: 13px;
+  }
+  
+  .process-panel__list li {
+    font-size: 13px;
+  }
+  
+  .process-panel__image {
+    height: 250px;
+  }
+}
+
+@media (min-width: 800px) {
+  .manufacturing-process__title {
+    font-size: var(--font-size-3xl);
+  }
+  
+  .process-content {
+    padding: var(--spacing-3xl);
+  }
+  
+  .process-panel--active {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-3xl);
+  }
+  
+  .process-panel__text {
+    order: 1;
+  }
+  
+  .process-panel__image {
+    order: 2;
+    height: 350px;
+  }
+}
+
+@media (min-width: 1080px) {
+  .process-panel__image {
+    height: 400px;
+  }
+}
+
+
+/* Testimonials Section Responsive */
+@media (max-width: 799px) {
+  .testimonials-section__title {
+    font-size: var(--font-size-xl);
+  }
+
+  .testimonials-section__subtitle {
+    font-size: var(--font-size-sm);
+  }
+
+  .testimonials-carousel__track {
+    gap: var(--spacing-md);
+  }
+
+  .testimonial-card {
+    flex: 0 0 calc(100% - var(--spacing-md) * 2);
+    min-height: 280px;
+    padding: var(--spacing-xl);
+    margin: 0 calc(var(--spacing-md) / 2);
+  }
+
+  .testimonial-card:first-child {
+    margin-left: var(--spacing-md);
+  }
+
+  .testimonial-card:last-child {
+    margin-right: var(--spacing-md);
+  }
+
+  .testimonial-card__text {
+    font-size: 14px;
+  }
+
+  .testimonial-card__avatar {
+    width: 40px;
+    height: 40px;
+  }
+
+  .testimonial-card__name {
+    font-size: 14px;
+  }
+
+  .testimonial-card__role {
+    font-size: 12px;
+  }
+}
+
+@media (min-width: 800px) and (max-width: 1079px) {
+  .testimonials-section__title {
+    font-size: var(--font-size-2xl);
+  }
+
+  .testimonials-carousel__track {
+    gap: var(--spacing-lg);
+  }
+
+  .testimonial-card {
+    flex: 0 0 calc(50% - var(--spacing-lg));
+    margin: 0 calc(var(--spacing-lg) / 2);
+  }
+
+  .testimonial-card:first-child {
+    margin-left: var(--spacing-lg);
+  }
+
+  .testimonial-card:last-child {
+    margin-right: var(--spacing-lg);
+  }
+}
+
+@media (min-width: 1080px) {
+  .testimonials-carousel__track {
+    gap: var(--spacing-xl);
+  }
+
+  .testimonial-card {
+    flex: 0 0 calc(33.333% - var(--spacing-xl) * 2 / 3);
+    margin: 0 calc(var(--spacing-xl) / 2);
+  }
+
+  .testimonial-card:first-child {
+    margin-left: var(--spacing-xl);
+  }
+
+  .testimonial-card:last-child {
+    margin-right: var(--spacing-xl);
+  }
+}
+
+@media (min-width: 1440px) {
+  .testimonial-card:first-child {
+    margin-left: calc((100vw - var(--container-max-width)) / 2 + var(--spacing-xl));
+  }
+
+  .testimonial-card:last-child {
+    margin-right: calc((100vw - var(--container-max-width)) / 2 + var(--spacing-xl));
+  }
+}
+
+
+/* Portfolio Section Responsive */
+@media (max-width: 799px) {
+  .portfolio-section__container {
+    padding: 0 var(--spacing-md);
+  }
+
+  .portfolio-section__title {
+    font-size: var(--font-size-xl);
+  }
+
+  .portfolio-section__subtitle {
+    font-size: var(--font-size-sm);
+  }
+
+  .portfolio-grid {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-lg);
+  }
+
+  .portfolio-card {
+    padding: var(--spacing-lg);
+  }
+
+  .portfolio-card__title {
+    font-size: var(--font-size-base);
+  }
+
+  .portfolio-card__description {
+    font-size: 13px;
+  }
+
+  .portfolio-card__image {
+    height: 180px;
+  }
+
+  .portfolio-cta {
+    flex-direction: column;
+    text-align: center;
+    padding: var(--spacing-xl);
+    gap: var(--spacing-lg);
+  }
+
+  .portfolio-cta__title {
+    font-size: var(--font-size-lg);
+  }
+
+  .portfolio-cta__text {
+    font-size: var(--font-size-sm);
+  }
+
+  .portfolio-cta__button {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (min-width: 800px) and (max-width: 1079px) {
+  .portfolio-section__title {
+    font-size: var(--font-size-2xl);
+  }
+
+  .portfolio-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-lg);
+  }
+
+  .portfolio-card:last-child {
+    grid-column: 1 / -1;
+    max-width: 50%;
+    margin: 0 auto;
+  }
+
+  .portfolio-cta {
+    padding: var(--spacing-2xl);
+  }
+
+  .portfolio-cta__title {
+    font-size: var(--font-size-lg);
+  }
+}
+
+@media (min-width: 1080px) {
+  .portfolio-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 1200px) {
+  .portfolio-card__image {
+    height: 220px;
+  }
+}
+
+
+/* Resources Section Responsive */
+@media (max-width: 799px) {
+  .resources-section__container {
+    padding: 0 var(--spacing-md);
+  }
+
+  .resources-section__title {
+    font-size: var(--font-size-xl);
+  }
+
+  .resources-section__subtitle {
+    font-size: var(--font-size-sm);
+  }
+
+  .resource-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-md);
+    padding: var(--spacing-lg);
+  }
+
+  .resource-item__name {
+    font-size: var(--font-size-sm);
+  }
+
+  .resource-item__download {
+    width: 100%;
+    justify-content: center;
+    padding: 12px 20px;
+  }
+}
+
+@media (min-width: 800px) and (max-width: 1079px) {
+  .resources-section__title {
+    font-size: var(--font-size-2xl);
+  }
+
+  .resource-item {
+    padding: var(--spacing-lg) var(--spacing-xl);
+  }
+
+  .resource-item__name {
+    font-size: var(--font-size-sm);
+  }
+}
+
+@media (min-width: 1080px) {
+}
+
+
+/* Contact Quote Section Responsive */
+@media (max-width: 799px) {
+  .contact-quote-section__container {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-2xl);
+    padding: var(--spacing-2xl) var(--spacing-lg);
+    margin: 0 var(--spacing-md);
+  }
+
+  .contact-quote-section__title {
+    font-size: var(--font-size-xl);
+  }
+
+  .contact-quote-section__description {
+    font-size: var(--font-size-sm);
+  }
+
+  .contact-quote-section__contact-info {
+    font-size: 13px;
+  }
+
+  .contact-quote-section__form-wrapper {
+    padding: var(--spacing-xl);
+  }
+
+  .contact-form__title {
+    font-size: var(--font-size-base);
+  }
+
+  .form-input {
+    padding: 12px 14px;
+    font-size: 14px;
+  }
+
+  .phone-code-select {
+    width: 70px;
+    padding: 12px 8px;
+    font-size: 14px;
+  }
+}
+
+@media (min-width: 800px) and (max-width: 1079px) {
+  .contact-quote-section__container {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-3xl);
+    padding: var(--spacing-4xl) var(--spacing-2xl);
+  }
+
+  .contact-quote-section__title {
+    font-size: var(--font-size-2xl);
+  }
+
+  .contact-quote-section__form-wrapper {
+    max-width: 500px;
+    margin: 0 auto;
+  }
+}
+
+@media (min-width: 1080px) {
+  .contact-quote-section__container {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-4xl);
+    padding: var(--spacing-2xl);
+  }
+}
+
+@media (min-width: 1200px) {
+  .contact-quote-section__container {
+    padding: var(--spacing-2xl);
+  }
+}
+
+
+/* Footer Responsive */
+@media (max-width: 799px) {
+  .footer {
+    padding: var(--spacing-3xl) 0 var(--spacing-xl) 0;
+  }
+
+  .footer__container {
+    padding: 0 var(--spacing-md);
+  }
+
+  .footer__top {
+    flex-direction: column;
+    text-align: center;
+    padding: var(--spacing-xl);
+  }
+
+  .footer__brand {
+    flex-direction: column;
+    gap: var(--spacing-md);
+  }
+
+  .footer__logo {
+    height: 32px;
+  }
+
+  .footer__tagline {
+    font-size: var(--font-size-sm);
+  }
+
+  .footer__main {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-2xl);
+  }
+
+  .footer__column-title {
+    font-size: var(--font-size-sm);
+  }
+
+  .footer__links li a {
+    font-size: 13px;
+  }
+
+  .footer__contact-item {
+    font-size: 13px;
+  }
+
+  .footer__social {
+    justify-content: flex-start;
+  }
+
+  .footer__bottom {
+    flex-direction: column;
+    gap: var(--spacing-md);
+    text-align: center;
+  }
+
+  .footer__copyright {
+    font-size: 12px;
+  }
+
+  .footer__bottom-links {
+    flex-direction: column;
+    gap: var(--spacing-sm);
+  }
+
+  .footer__bottom-links a {
+    font-size: 12px;
+  }
+}
+
+@media (min-width: 800px) and (max-width: 1079px) {
+  .footer__top {
+    padding: var(--spacing-xl) var(--spacing-2xl);
+  }
+
+  .footer__brand {
+    gap: var(--spacing-xl);
+  }
+
+  .footer__main {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-2xl);
+  }
+
+  .footer__bottom {
+    flex-direction: column;
+    gap: var(--spacing-md);
+    text-align: center;
+  }
+}
+
+@media (min-width: 1080px) {
+  .footer__main {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
